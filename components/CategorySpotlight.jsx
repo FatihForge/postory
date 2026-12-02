@@ -35,7 +35,6 @@ export function CategorySpotlight() {
   return (
     <section className="mx-auto mt-12 w-full max-w-[1380px] px-3 sm:px-6 lg:mt-20">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-        {/* Left: Category Filter Pills + Sage Green Spotlight Container */}
         <div className="space-y-4 sm:space-y-5 lg:col-span-6">
           <div className="flex flex-wrap items-center gap-2">
             <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-[#14171A] text-white">
@@ -61,7 +60,6 @@ export function CategorySpotlight() {
             })}
           </div>
 
-          {/* Sage Green Featured Card (Matching Reference Image 1) */}
           <div className="rounded-[28px] bg-[#82A592] p-5 sm:p-6 text-white shadow-sm">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-12 sm:items-center">
               <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[20px] sm:col-span-5">
@@ -128,7 +126,6 @@ export function CategorySpotlight() {
           </div>
         </div>
 
-        {/* Right: Discovery Statement & Visual Accent */}
         <div className="space-y-6 lg:col-span-6 lg:pl-8">
           <h2 className="text-3xl sm:text-4xl font-semibold leading-[1.15] tracking-tight text-[#14171A]">
             Discover Excellence in Stories, Design, and Beyond

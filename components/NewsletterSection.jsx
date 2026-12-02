@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Mail, Sparkles } from "lucide-react";
@@ -9,19 +9,19 @@ const TOPICS = ["Design", "Technology", "Travel", "Lifestyle"];
 
 export function NewsletterSection() {
   const [email, setEmail] = useState("");
-  const [selectedTopics, setSelectedTopics] = useState<string[]>([
+  const [selectedTopics, setSelectedTopics] = useState([
     "Design",
     "Technology",
   ]);
-  const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
+  const [submittedEmail, setSubmittedEmail] = useState(null);
 
-  function toggleTopic(topic: string) {
+  function toggleTopic(topic) {
     setSelectedTopics((prev) =>
       prev.includes(topic) ? prev.filter((t) => t !== topic) : [...prev, topic]
     );
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function handleSubmit(e) {
     e.preventDefault();
     const cleaned = email.trim();
     if (!cleaned) return;
@@ -34,7 +34,6 @@ export function NewsletterSection() {
       id="newsletter"
       className="mx-auto mt-14 w-full max-w-[1380px] px-3 sm:px-6 lg:mt-24"
     >
-      {/* Centered Header Matching Reference Image 2 */}
       <div className="mx-auto max-w-xl text-center space-y-3">
         <div className="flex items-center justify-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#14171A] text-white">
@@ -54,9 +53,7 @@ export function NewsletterSection() {
         </p>
       </div>
 
-      {/* Dual Asymmetric Cards Matching Reference Image 2 */}
       <div className="mt-7 sm:mt-8 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">
-        {/* Left Sage Green Subscription Card */}
         <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#82A592] p-5 sm:p-8 text-white shadow-sm lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="rounded-full bg-[#14171A] px-3.5 py-1 text-xs font-semibold text-white">
@@ -90,7 +87,6 @@ export function NewsletterSection() {
             </p>
           </div>
 
-          {/* Topic Interest Pills */}
           <div className="mt-5 flex flex-wrap gap-2">
             {TOPICS.map((topic) => {
               const active = selectedTopics.includes(topic);
@@ -111,7 +107,6 @@ export function NewsletterSection() {
             })}
           </div>
 
-          {/* Subscription Form */}
           <form
             onSubmit={handleSubmit}
             className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center"
@@ -156,7 +151,6 @@ export function NewsletterSection() {
           )}
         </div>
 
-        {/* Right Dark Photo Editorial Highlight Card */}
         <div className="relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#14171A] p-6 sm:p-8 text-white lg:col-span-5">
           <Image
             src="/images/blog-tech.jpg"

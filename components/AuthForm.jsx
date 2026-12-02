@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -15,11 +15,7 @@ import {
 } from "lucide-react";
 import { getInitials, saveStoredUser } from "@/lib/auth";
 
-interface AuthFormProps {
-  mode: "signin" | "signup";
-}
-
-export function AuthForm({ mode }: AuthFormProps) {
+export function AuthForm({ mode }) {
   const router = useRouter();
   const isSignUp = mode === "signup";
 
@@ -27,10 +23,10 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [error, setError] = useState(null);
+  const [successMessage, setSuccessMessage] = useState(null);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function handleSubmit(e) {
     e.preventDefault();
     setError(null);
 
@@ -80,7 +76,6 @@ export function AuthForm({ mode }: AuthFormProps) {
 
   return (
     <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 rounded-[28px] sm:rounded-[34px] border border-neutral-200/80 bg-[#F7F8F7] p-4 sm:p-6 lg:grid-cols-12 lg:items-stretch">
-      {/* Left Visual Sage-Green / Photo Card */}
       <div className="relative flex min-h-[260px] sm:min-h-[340px] flex-col justify-between overflow-hidden rounded-[22px] sm:rounded-[26px] bg-[#1F3438] p-6 sm:p-8 text-white lg:col-span-5">
         <Image
           src={isSignUp ? "/images/blog-lifestyle.jpg" : "/images/blog-design.jpg"}
@@ -114,7 +109,6 @@ export function AuthForm({ mode }: AuthFormProps) {
         </div>
       </div>
 
-      {/* Right Form Panel */}
       <div className="flex flex-col justify-center rounded-[22px] sm:rounded-[26px] bg-white p-5 sm:p-8 shadow-xs lg:col-span-7">
         <div className="space-y-1.5">
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#14171A]">

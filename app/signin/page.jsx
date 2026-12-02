@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AuthForm } from "@/components/AuthForm";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "Sign In — Postory",
   description: "Sign in to your Postory reader account.",
 };

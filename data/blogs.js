@@ -1,34 +1,4 @@
-export type BlogCategory =
-  | "Design"
-  | "Technology"
-  | "Travel"
-  | "Lifestyle"
-  | "Wellness";
-
-export interface BlogPost {
-  id: string;
-  slug: string;
-  title: string;
-  description: string;
-  category: BlogCategory;
-  date: string;
-  readTime: string;
-  image: string;
-  featured?: boolean;
-  author: {
-    name: string;
-    role: string;
-    initials: string;
-    bg: string;
-  };
-  content: {
-    heading?: string;
-    paragraphs: string[];
-    quote?: string;
-  }[];
-}
-
-export const BLOG_CATEGORIES: BlogCategory[] = [
+export const BLOG_CATEGORIES = [
   "Design",
   "Technology",
   "Travel",
@@ -36,7 +6,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
   "Wellness",
 ];
 
-export const BLOG_POSTS: BlogPost[] = [
+export const BLOG_POSTS = [
   {
     id: "1",
     slug: "quiet-architecture-of-calm-digital-interfaces",

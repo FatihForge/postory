@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
 import { BLOG_POSTS } from "@/data/blogs";
 import { Header } from "@/components/Header";
@@ -16,9 +15,7 @@ export function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/blogs/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = BLOG_POSTS.find((item) => item.slug === slug);
 
@@ -34,11 +31,7 @@ export async function generateMetadata({
   };
 }
 
-async function BlogArticleContent({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+async function BlogArticleContent({ params }) {
   const { slug } = await params;
   const post = BLOG_POSTS.find((item) => item.slug === slug);
 
@@ -154,9 +147,7 @@ async function BlogArticleContent({
   );
 }
 
-export default function BlogDetailPage({
-  params,
-}: PageProps<"/blogs/[slug]">) {
+export default function BlogDetailPage({ params }) {
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <Header variant="solid" />

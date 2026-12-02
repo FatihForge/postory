@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useSyncExternalStore, FormEvent } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, LogOut, Menu, Search, X } from "lucide-react";
@@ -20,15 +20,11 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
-interface HeaderProps {
-  variant?: "hero" | "solid";
-}
-
-export function Header({ variant = "solid" }: HeaderProps) {
+export function Header({ variant = "solid" }) {
   const pathname = usePathname();
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
-  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const [openForPath, setOpenForPath] = useState(null);
 
   const user = useSyncExternalStore(
     subscribeAuthChange,
@@ -41,7 +37,7 @@ export function Header({ variant = "solid" }: HeaderProps) {
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const handleKeyDown = (e) => {
       if (e.key === "Escape") setOpenForPath(null);
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -56,7 +52,7 @@ export function Header({ variant = "solid" }: HeaderProps) {
     setOpenForPath((prev) => (prev === pathname ? null : pathname));
   }
 
-  function handleSearchSubmit(e: FormEvent<HTMLFormElement>) {
+  function handleSearchSubmit(e) {
     e.preventDefault();
     const trimmed = searchQuery.trim();
     closeMenu();
@@ -74,7 +70,6 @@ export function Header({ variant = "solid" }: HeaderProps) {
 
   return (
     <>
-      {/* Full-screen tap-outside backdrop for mobile menu */}
       {mobileMenuOpen && (
         <div
           onClick={closeMenu}
@@ -97,7 +92,6 @@ export function Header({ variant = "solid" }: HeaderProps) {
               : "mx-auto flex max-w-[1380px] items-center justify-between gap-2 px-4 py-3 sm:px-6"
           }
         >
-          {/* Left Navigation Pills (Desktop) */}
           <nav
             aria-label="Primary Navigation"
             className={`hidden lg:flex items-center gap-1 xl:gap-1.5 ${
@@ -130,7 +124,6 @@ export function Header({ variant = "solid" }: HeaderProps) {
             })}
           </nav>
 
-          {/* Mobile Left Logo */}
           <div className={`lg:hidden ${isHero ? "pt-3.5" : ""}`}>
             {isHero ? (
               <div className="rounded-full bg-white/95 px-3.5 py-1.5 shadow-sm backdrop-blur-md">
@@ -141,7 +134,6 @@ export function Header({ variant = "solid" }: HeaderProps) {
             )}
           </div>
 
-          {/* Center Iconic Notched Cutout Logo (Desktop Hero) or Center Logo (Solid) */}
           {isHero ? (
             <div className="hidden lg:flex relative items-center justify-center shrink-0">
               <div className="relative bg-white px-6 xl:px-7 pt-2.5 pb-3 rounded-b-[26px] shadow-[0_6px_20px_rgba(0,0,0,0.08)]">
@@ -154,13 +146,11 @@ export function Header({ variant = "solid" }: HeaderProps) {
             </div>
           )}
 
-          {/* Right Search Bar + Auth Actions + Mobile Toggle */}
           <div
             className={`flex items-center gap-1.5 xl:gap-2 ${
               isHero ? "pt-3.5 lg:pt-4" : ""
             }`}
           >
-            {/* Desktop/Tablet Search Bar */}
             <form
               onSubmit={handleSearchSubmit}
               role="search"
@@ -210,7 +200,6 @@ export function Header({ variant = "solid" }: HeaderProps) {
               </button>
             </form>
 
-            {/* Auth Controls (Desktop & Tablet) */}
             {user ? (
               <div className="hidden sm:flex items-center gap-1.5">
                 <div
@@ -263,7 +252,6 @@ export function Header({ variant = "solid" }: HeaderProps) {
               </div>
             )}
 
-            {/* Mobile Menu Hamburger Button */}
             <button
               type="button"
               onClick={toggleMenu}
@@ -284,7 +272,6 @@ export function Header({ variant = "solid" }: HeaderProps) {
           </div>
         </div>
 
-        {/* Responsive Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden absolute inset-x-3 sm:inset-x-6 top-full mt-2 z-50 rounded-3xl border border-neutral-200/90 bg-white/98 p-4 sm:p-5 shadow-2xl backdrop-blur-xl">
             <form
@@ -345,7 +332,6 @@ export function Header({ variant = "solid" }: HeaderProps) {
               })}
             </nav>
 
-            {/* Mobile Auth Section */}
             <div className="mt-4 border-t border-neutral-100 pt-4">
               {user ? (
                 <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#F7F8F7] p-3">

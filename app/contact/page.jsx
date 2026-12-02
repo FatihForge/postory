@@ -1,7 +1,13 @@
 "use client";
 
-import { useState, FormEvent } from "react";
-import { ArrowUpRight, CheckCircle2, Mail, MapPin, MessageSquare } from "lucide-react";
+import { useState } from "react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Mail,
+  MapPin,
+  MessageSquare,
+} from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
@@ -12,7 +18,7 @@ export default function ContactPage() {
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function handleSubmit(e) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
     setSent(true);
@@ -28,7 +34,6 @@ export default function ContactPage() {
 
       <main className="mx-auto w-full max-w-[1380px] flex-1 px-4 pt-10 sm:px-6 lg:pt-14">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Info Column */}
           <div className="space-y-6 lg:col-span-5">
             <span className="inline-flex items-center rounded-full border border-neutral-200 bg-[#F7F8F7] px-3.5 py-1 text-xs font-medium text-neutral-600">
               Contact
@@ -83,7 +88,6 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right Form Card */}
           <div className="rounded-[28px] border border-neutral-200/80 bg-[#F7F8F7] p-6 sm:p-8 lg:col-span-7">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

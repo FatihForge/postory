@@ -1,6 +1,6 @@
 # Postory — Modern Editorial Blog & Story Journal
 
-**Postory** is a responsive editorial blog and storytelling web application built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**. Designed with a calm, magazine-inspired aesthetic, Postory pairs atmospheric photography with tactile pill navigation, sage-green (`#82A592`) editorial highlights, instant search and category filtering, and clean multi-page reading experiences.
+**Postory** is a responsive editorial blog and storytelling web application built with **Next.js (App Router)**, **JavaScript**, and **Tailwind CSS**. Designed with a calm, magazine-inspired aesthetic, Postory pairs atmospheric photography with tactile pill navigation, sage-green (`#82A592`) editorial highlights, instant search and category filtering, and clean multi-page reading experiences.
 
 ---
 
@@ -30,7 +30,7 @@
 ## Tech Stack
 
 - **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
-- **Language:** [TypeScript](https://www.typescriptlang.org/) & [React 19](https://react.dev/)
+- **Language:** JavaScript (ES6+) & [React 19](https://react.dev/)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
 - **Icons:** [Lucide React](https://lucide.dev/) & custom SVG brand icons
 - **Font:** `Plus Jakarta Sans` & `Geist Mono` via `next/font/google`
@@ -41,35 +41,35 @@
 
 ```text
 ├── app/
-│   ├── about/page.tsx          # Editorial mission, stats & contributors
+│   ├── about/page.jsx          # Editorial mission, stats & contributors
 │   ├── blogs/
-│   │   ├── page.tsx            # Searchable & filterable blog archive
-│   │   └── [slug]/page.tsx     # Dynamic article reading page
-│   ├── categories/page.tsx     # Topic directory
-│   ├── contact/page.tsx        # Contact & story pitch form
-│   ├── signin/page.tsx         # Reader sign-in page
-│   ├── signup/page.tsx         # Reader sign-up page
+│   │   ├── page.jsx            # Searchable & filterable blog archive
+│   │   └── [slug]/page.jsx     # Dynamic article reading page
+│   ├── categories/page.jsx     # Topic directory
+│   ├── contact/page.jsx        # Contact & story pitch form
+│   ├── signin/page.jsx         # Reader sign-in page
+│   ├── signup/page.jsx         # Reader sign-up page
 │   ├── globals.css             # Global styles & Tailwind theme tokens
 │   ├── icon.svg                # Postory favicon
-│   ├── layout.tsx              # Root layout & typography
-│   └── page.tsx                # Landing page
+│   ├── layout.jsx              # Root layout & typography
+│   └── page.jsx                # Landing page
 ├── components/
-│   ├── AuthForm.tsx            # Reusable Sign In / Sign Up form
-│   ├── BlogCard.tsx            # Blog post card component
-│   ├── BlogsExplorer.tsx       # Client search & category explorer
-│   ├── CategorySpotlight.tsx   # Interactive category showcase
-│   ├── EditorialIntro.tsx      # Featured editorial strip
-│   ├── Footer.tsx              # Reusable site footer
-│   ├── Header.tsx              # Reusable responsive header
-│   ├── HeroSection.tsx         # Hero banner & platform social links
-│   ├── LatestBlogs.tsx         # Latest blogs grid with filters
-│   ├── Logo.tsx                # Postory brand mark
-│   ├── NewsletterSection.tsx   # Newsletter subscription section
-│   └── TeamStrip.tsx           # Contributors showcase
+│   ├── AuthForm.jsx            # Reusable Sign In / Sign Up form
+│   ├── BlogCard.jsx            # Blog post card component
+│   ├── BlogsExplorer.jsx       # Client search & category explorer
+│   ├── CategorySpotlight.jsx   # Interactive category showcase
+│   ├── EditorialIntro.jsx      # Featured editorial strip
+│   ├── Footer.jsx              # Reusable site footer
+│   ├── Header.jsx              # Reusable responsive header
+│   ├── HeroSection.jsx         # Hero banner & platform social links
+│   ├── LatestBlogs.jsx         # Latest blogs grid with filters
+│   ├── Logo.jsx                # Postory brand mark
+│   ├── NewsletterSection.jsx   # Newsletter subscription section
+│   └── TeamStrip.jsx           # Contributors showcase
 ├── data/
-│   └── blogs.ts                # Blog posts, categories & team data
+│   └── blogs.js                # Blog posts, categories & team data
 ├── lib/
-│   └── auth.ts                 # Client-side auth state helpers
+│   └── auth.js                 # Client-side auth state helpers
 └── public/
     └── images/                 # Editorial photography assets
 ```

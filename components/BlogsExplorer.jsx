@@ -3,23 +3,20 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
-import { BLOG_CATEGORIES, BLOG_POSTS, type BlogCategory } from "@/data/blogs";
+import { BLOG_CATEGORIES, BLOG_POSTS } from "@/data/blogs";
 import { BlogCard } from "./BlogCard";
 
 export function BlogsExplorer() {
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get("q") ?? "";
   const initialCategoryParam = searchParams.get("category");
-  const initialCategory: "All" | BlogCategory =
-    initialCategoryParam &&
-    BLOG_CATEGORIES.includes(initialCategoryParam as BlogCategory)
-      ? (initialCategoryParam as BlogCategory)
+  const initialCategory =
+    initialCategoryParam && BLOG_CATEGORIES.includes(initialCategoryParam)
+      ? initialCategoryParam
       : "All";
 
   const [query, setQuery] = useState(initialQuery);
-  const [selectedCategory, setSelectedCategory] = useState<
-    "All" | BlogCategory
-  >(initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
 
   const filteredPosts = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -38,11 +35,10 @@ export function BlogsExplorer() {
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      {/* Search & Category Bar */}
       <div className="rounded-[24px] sm:rounded-[28px] border border-neutral-200/80 bg-[#F7F8F7] p-4 sm:p-7">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-2">
-            {(["All", ...BLOG_CATEGORIES] as const).map((cat) => {
+            {["All", ...BLOG_CATEGORIES].map((cat) => {
               const active = selectedCategory === cat;
               return (
                 <button
@@ -89,7 +85,6 @@ export function BlogsExplorer() {
         </div>
       </div>
 
-      {/* Results Count */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-neutral-500">
         <span>
           Showing {filteredPosts.length} of {BLOG_POSTS.length} published stories
@@ -108,7 +103,6 @@ export function BlogsExplorer() {
         )}
       </div>
 
-      {/* Cards Grid */}
       {filteredPosts.length > 0 ? (
         <div className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {filteredPosts.map((post) => (

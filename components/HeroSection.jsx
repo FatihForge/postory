@@ -12,7 +12,7 @@ const READER_AVATARS = [
   { initials: "EV", bg: "#5E7B6A" },
 ];
 
-function InstagramIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+function InstagramIcon({ className = "h-3.5 w-3.5" }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -31,7 +31,7 @@ function InstagramIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   );
 }
 
-function XTwitterIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+function XTwitterIcon({ className = "h-3.5 w-3.5" }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -44,7 +44,7 @@ function XTwitterIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   );
 }
 
-function FacebookIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+function FacebookIcon({ className = "h-3.5 w-3.5" }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -99,7 +99,6 @@ export function HeroSection() {
   return (
     <section className="mx-auto w-full max-w-[1380px] px-3 pt-3 sm:px-6 sm:pt-5">
       <div className="relative flex min-h-[540px] sm:min-h-[600px] lg:min-h-[650px] flex-col justify-between overflow-hidden rounded-[26px] sm:rounded-[34px] bg-[#1F3438] shadow-sm">
-        {/* Background Atmospheric Photograph */}
         <Image
           src="/images/hero-bg.jpg"
           alt="Moody alpine pine forest editorial scene for Postory"
@@ -110,15 +109,11 @@ export function HeroSection() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#172C30]/65 via-[#172C30]/25 to-[#0B1315]/92" />
 
-        {/* Integrated Top Header with Notched Center Logo */}
         <Header variant="hero" />
 
-        {/* Hero Main Content */}
         <div className="relative z-20 flex flex-1 flex-col justify-between gap-6 sm:gap-8 px-4 pb-5 pt-5 sm:px-9 sm:pb-9 lg:pt-8">
-          {/* Upper Row: Welcome Text + Platform-Wise Social Buttons */}
           <div className="flex items-start justify-between gap-3 sm:gap-6">
             <div className="max-w-[230px] sm:max-w-xs space-y-2.5 sm:space-y-3">
-              {/* Overlapping Contributor Avatars */}
               <div className="flex items-center -space-x-2">
                 {READER_AVATARS.map((avatar) => (
                   <span
@@ -134,14 +129,12 @@ export function HeroSection() {
                 </span>
               </div>
 
-              {/* Welcome Text */}
               <p className="text-xs sm:text-[13px] leading-relaxed text-white/90">
                 Welcome to{" "}
                 <span className="font-semibold text-white">Postory</span> —
                 thoughtful stories in a calm, inspiring space.
               </p>
 
-              {/* Desktop Hero CTA (on mobile, placed cleanly right under the main headline) */}
               <div className="hidden sm:block pt-1">
                 <Link
                   href="#latest-blogs"
@@ -155,7 +148,6 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Platform-Wise Social Buttons: Icon-only on mobile, Icon + Label on sm+ */}
             <div className="flex flex-col items-end gap-2 shrink-0">
               {PLATFORM_SOCIALS.map((platform) => (
                 <a
@@ -178,7 +170,6 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Bottom Row: Hero Display Heading + Mobile Action Strip / Desktop Floating Cards */}
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
             <div className="max-w-xl space-y-3">
               <span className="inline-flex sm:hidden items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur-md">
@@ -194,7 +185,6 @@ export function HeroSection() {
                 perspectives that spark deep curiosity.
               </p>
 
-              {/* Mobile Primary CTA Row */}
               <div className="flex sm:hidden flex-wrap items-center gap-2.5 pt-1">
                 <Link
                   href="#latest-blogs"
@@ -229,9 +219,7 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Tablet/Desktop Floating Cards (Hidden on < sm for ultra-clean mobile cover) */}
             <div className="hidden sm:grid sm:grid-cols-2 lg:flex lg:flex-col items-stretch lg:items-end gap-3">
-              {/* Frosted Glass Share Card */}
               <div className="w-full lg:w-64 rounded-2xl border border-white/30 bg-white/20 p-4 text-white backdrop-blur-xl shadow-lg">
                 <p className="text-sm font-semibold">Share with friends</p>
                 <p className="mt-0.5 text-[11px] text-white/80">
@@ -269,7 +257,6 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Clean White Floating Newsletter Card */}
               <div className="flex w-full lg:w-52 items-center justify-between gap-3 rounded-2xl bg-white p-4 text-[#14171A] shadow-lg">
                 <div>
                   <p className="text-[11px] font-medium text-neutral-500">

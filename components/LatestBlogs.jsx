@@ -3,15 +3,13 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
-import { BLOG_CATEGORIES, BLOG_POSTS, type BlogCategory } from "@/data/blogs";
+import { BLOG_CATEGORIES, BLOG_POSTS } from "@/data/blogs";
 import { BlogCard } from "./BlogCard";
 
 const CARDS_PER_PAGE = 4;
 
 export function LatestBlogs() {
-  const [selectedCategory, setSelectedCategory] = useState<
-    "All" | BlogCategory
-  >("All");
+  const [selectedCategory, setSelectedCategory] = useState("All");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
 
@@ -36,7 +34,7 @@ export function LatestBlogs() {
     safePage * CARDS_PER_PAGE + CARDS_PER_PAGE
   );
 
-  function handleCategoryChange(cat: "All" | BlogCategory) {
+  function handleCategoryChange(cat) {
     setSelectedCategory(cat);
     setPage(0);
   }
@@ -47,7 +45,6 @@ export function LatestBlogs() {
       className="mx-auto mt-12 w-full max-w-[1380px] px-3 sm:px-6 lg:mt-20"
     >
       <div className="rounded-[24px] sm:rounded-[30px] border border-neutral-200/80 bg-[#F7F8F7] p-4 sm:p-8">
-        {/* Top Header Row */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <span className="inline-flex items-center rounded-full border border-neutral-200 bg-white px-3.5 py-1 text-xs font-medium text-neutral-600">
@@ -59,7 +56,6 @@ export function LatestBlogs() {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
-            {/* Search Input */}
             <div className="flex flex-1 sm:flex-initial items-center rounded-full border border-neutral-200 bg-white pl-3.5 pr-1.5 py-1.5 focus-within:border-[#82A592]">
               <input
                 type="text"
@@ -104,9 +100,8 @@ export function LatestBlogs() {
           </div>
         </div>
 
-        {/* Category Filter Pills */}
         <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2">
-          {(["All", ...BLOG_CATEGORIES] as const).map((cat) => {
+          {["All", ...BLOG_CATEGORIES].map((cat) => {
             const active = selectedCategory === cat;
             return (
               <button
@@ -125,7 +120,6 @@ export function LatestBlogs() {
           })}
         </div>
 
-        {/* Blog Cards Grid (Minimum 4 Cards Displayed) */}
         {visiblePosts.length > 0 ? (
           <div className="mt-5 sm:mt-6 grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {visiblePosts.map((post) => (
@@ -150,7 +144,6 @@ export function LatestBlogs() {
           </div>
         )}
 
-        {/* Bottom Controls */}
         <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
             <button

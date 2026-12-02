@@ -1,16 +1,6 @@
 import Link from "next/link";
 
-interface LogoProps {
-  compact?: boolean;
-  stacked?: boolean;
-  className?: string;
-}
-
-export function Logo({
-  compact = false,
-  stacked = false,
-  className = "",
-}: LogoProps) {
+export function Logo({ compact = false, stacked = false, className = "" }) {
   return (
     <Link
       href="/"

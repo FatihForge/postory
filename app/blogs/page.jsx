@@ -1,11 +1,10 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BlogsExplorer } from "@/components/BlogsExplorer";
 import { NewsletterSection } from "@/components/NewsletterSection";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "All Blogs — Postory",
   description:
     "Browse all Postory stories across Design, Technology, Travel, Lifestyle, and Wellness.",

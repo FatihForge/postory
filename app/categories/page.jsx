@@ -1,22 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { BLOG_CATEGORIES, BLOG_POSTS } from "@/data/blogs";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { NewsletterSection } from "@/components/NewsletterSection";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "Categories — Postory",
   description:
     "Browse Postory editorial categories across Design, Technology, Travel, Lifestyle, and Wellness.",
 };
 
-const CATEGORY_DETAILS: Record<
-  string,
-  { tagline: string; image: string }
-> = {
+const CATEGORY_DETAILS = {
   Design: {
     tagline:
       "Calm interfaces, spatial typography, and tactile digital aesthetics.",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Logo } from "./Logo";
@@ -25,7 +25,7 @@ export function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
-  function handleJoin(e: FormEvent<HTMLFormElement>) {
+  function handleJoin(e) {
     e.preventDefault();
     if (!email.trim()) return;
     setSubscribed(true);
@@ -36,7 +36,6 @@ export function Footer() {
     <footer className="mt-14 border-t border-neutral-200/80 bg-[#FAFBFB]">
       <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 lg:py-16">
         <div className="grid grid-cols-2 gap-8 sm:gap-10 lg:grid-cols-12">
-          {/* Brand Logo & Description */}
           <div className="col-span-2 lg:col-span-4 space-y-4">
             <Logo />
             <p className="max-w-xs text-sm leading-relaxed text-neutral-600">
@@ -50,7 +49,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div className="col-span-1 lg:col-span-2">
             <h3 className="text-sm font-semibold text-[#14171A] mb-3.5 sm:mb-4">
               Quick Links
@@ -69,7 +67,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Categories */}
           <div className="col-span-1 lg:col-span-2">
             <h3 className="text-sm font-semibold text-[#14171A] mb-3.5 sm:mb-4">
               Categories
@@ -88,7 +85,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Social Media Links */}
           <div className="col-span-1 lg:col-span-2">
             <h3 className="text-sm font-semibold text-[#14171A] mb-3.5 sm:mb-4">
               Social Media
@@ -109,7 +105,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Mini Newsletter Join Us */}
           <div className="col-span-2 sm:col-span-1 lg:col-span-2">
             <h3 className="text-sm font-semibold text-[#14171A] mb-4">
               Join Us
@@ -153,7 +148,6 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright */}
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-neutral-200/80 pt-6 text-xs text-neutral-500 sm:flex-row sm:items-center">
           <p>© 2026 Postory. All rights reserved.</p>
           <div className="flex items-center gap-5">

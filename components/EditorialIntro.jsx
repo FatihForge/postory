@@ -40,7 +40,6 @@ export function EditorialIntro() {
   return (
     <section className="mx-auto mt-10 w-full max-w-[1380px] px-3 sm:px-6 lg:mt-16">
       <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-12 md:items-stretch">
-        {/* Left Editorial Welcome Column */}
         <div className="flex flex-col justify-between gap-5 sm:gap-6 md:col-span-4 py-1 sm:py-2">
           <div className="space-y-3 sm:space-y-4">
             <span className="inline-flex items-center rounded-full border border-neutral-200 bg-white px-3.5 py-1 text-xs font-medium text-neutral-600">
@@ -65,7 +64,6 @@ export function EditorialIntro() {
           </div>
         </div>
 
-        {/* Middle Feature Card */}
         <Link
           href={`/blogs/${current.primary.slug}`}
           className="group relative min-h-[250px] overflow-hidden rounded-[26px] bg-neutral-900 md:col-span-4"
@@ -93,7 +91,6 @@ export function EditorialIntro() {
           </div>
         </Link>
 
-        {/* Right Feature Card + Carousel Controls */}
         <div className="flex flex-col justify-between gap-4 md:col-span-4">
           <Link
             href={`/blogs/${current.secondary.slug}`}

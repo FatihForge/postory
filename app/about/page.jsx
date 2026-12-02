@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TeamStrip } from "@/components/TeamStrip";
 import { NewsletterSection } from "@/components/NewsletterSection";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "About — Postory",
   description:
     "Learn about Postory, our editorial philosophy, and the contributors behind every story.",
@@ -70,7 +69,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Stats Strip */}
         <section className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {STATS.map((stat) => (
             <div
