@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { BlurImage } from "./BlurImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -77,7 +77,7 @@ export function AuthForm({ mode }) {
   return (
     <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 rounded-[28px] sm:rounded-[34px] border border-neutral-200/80 bg-[#F7F8F7] p-4 sm:p-6 lg:grid-cols-12 lg:items-stretch">
       <div className="relative flex min-h-[260px] sm:min-h-[340px] flex-col justify-between overflow-hidden rounded-[22px] sm:rounded-[26px] bg-[#1F3438] p-6 sm:p-8 text-white lg:col-span-5">
-        <Image
+        <BlurImage
           src={isSignUp ? "/images/blog-lifestyle.jpg" : "/images/blog-design.jpg"}
           alt="Postory reading space"
           fill

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BlurImage } from "@/components/BlurImage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BLOG_CATEGORIES, BLOG_POSTS } from "@/data/blogs";
@@ -72,7 +72,7 @@ export default function CategoriesPage() {
                 href={`/blogs?category=${encodeURIComponent(category)}`}
                 className="group relative flex min-h-[290px] flex-col justify-between overflow-hidden rounded-[28px] bg-neutral-900 p-6 text-white shadow-sm"
               >
-                <Image
+                <BlurImage
                   src={detail.image}
                   alt={category}
                   fill

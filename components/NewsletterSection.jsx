@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { BlurImage } from "./BlurImage";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Mail, Sparkles } from "lucide-react";
 
@@ -152,7 +152,7 @@ export function NewsletterSection() {
         </div>
 
         <div className="relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#14171A] p-6 sm:p-8 text-white lg:col-span-5">
-          <Image
+          <BlurImage
             src="/images/blog-tech.jpg"
             alt="Minimalist editorial reading workspace"
             fill

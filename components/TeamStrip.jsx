@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BlurImage } from "./BlurImage";
 import Link from "next/link";
 import { ArrowRight, BookOpen, PenTool } from "lucide-react";
 import { EDITORIAL_TEAM } from "@/data/blogs";
@@ -36,7 +36,7 @@ export function TeamStrip() {
             key={member.name}
             className="group relative aspect-[4/4.2] overflow-hidden rounded-[26px] bg-neutral-900"
           >
-            <Image
+            <BlurImage
               src={member.image}
               alt={member.name}
               fill

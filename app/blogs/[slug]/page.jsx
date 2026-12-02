@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Image from "next/image";
+import { BlurImage } from "@/components/BlurImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
@@ -89,7 +89,7 @@ async function BlogArticleContent({ params }) {
         </div>
 
         <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[28px] bg-neutral-100">
-          <Image
+          <BlurImage
             src={post.image}
             alt={post.title}
             fill

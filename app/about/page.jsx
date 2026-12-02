@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BlurImage } from "@/components/BlurImage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -59,7 +59,7 @@ export default function AboutPage() {
           </div>
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] lg:col-span-6">
-            <Image
+            <BlurImage
               src="/images/blog-design.jpg"
               alt="Postory editorial design studio"
               fill

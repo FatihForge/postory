@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { BlurImage } from "./BlurImage";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -63,7 +63,7 @@ export function CategorySpotlight() {
           <div className="rounded-[28px] bg-[#82A592] p-5 sm:p-6 text-white shadow-sm">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-12 sm:items-center">
               <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[20px] sm:col-span-5">
-                <Image
+                <BlurImage
                   src={spotlightPost.image}
                   alt={spotlightPost.title}
                   fill
@@ -134,7 +134,7 @@ export function CategorySpotlight() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             <div className="relative shrink-0">
               <div className="relative h-36 w-36 overflow-hidden rounded-[22px] bg-neutral-100">
-                <Image
+                <BlurImage
                   src="/images/blog-wellness.jpg"
                   alt="Mindful ocean horizon editorial photography"
                   fill

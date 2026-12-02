@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { BlurImage } from "./BlurImage";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { BLOG_POSTS } from "@/data/blogs";
@@ -68,7 +68,7 @@ export function EditorialIntro() {
           href={`/blogs/${current.primary.slug}`}
           className="group relative min-h-[250px] overflow-hidden rounded-[26px] bg-neutral-900 md:col-span-4"
         >
-          <Image
+          <BlurImage
             src={current.primary.image}
             alt={current.primary.title}
             fill
@@ -96,7 +96,7 @@ export function EditorialIntro() {
             href={`/blogs/${current.secondary.slug}`}
             className="group relative min-h-[165px] flex-1 overflow-hidden rounded-[26px] bg-neutral-100"
           >
-            <Image
+            <BlurImage
               src={current.secondary.image}
               alt={current.secondary.title}
               fill

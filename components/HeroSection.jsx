@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { BlurImage } from "./BlurImage";
 import Link from "next/link";
 import { ArrowUpRight, Check, Mail, Share2 } from "lucide-react";
 import { Header } from "./Header";
@@ -99,7 +99,7 @@ export function HeroSection() {
   return (
     <section className="mx-auto w-full max-w-[1380px] px-3 pt-3 sm:px-6 sm:pt-5">
       <div className="relative flex min-h-[540px] sm:min-h-[600px] lg:min-h-[650px] flex-col justify-between overflow-hidden rounded-[26px] sm:rounded-[34px] bg-[#1F3438] shadow-sm">
-        <Image
+        <BlurImage
           src="/images/hero-bg.jpg"
           alt="Moody alpine pine forest editorial scene for Postory"
           fill

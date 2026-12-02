@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BlurImage } from "./BlurImage";
 import Link from "next/link";
 import { ArrowUpRight, Calendar } from "lucide-react";
 
@@ -9,7 +9,7 @@ export function BlogCard({ post }) {
         href={`/blogs/${post.slug}`}
         className="relative block aspect-[4/3.4] w-full overflow-hidden bg-neutral-100"
       >
-        <Image
+        <BlurImage
           src={post.image}
           alt={post.title}
           fill
